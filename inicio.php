@@ -11,48 +11,6 @@ if (esAdmin()) {
 
 $tituloPagina = 'Centinela Digital — Bienvenida';
 
-$centrosCdmx = [
-    [
-        'boton' => 'Secretaría de las Mujeres CDMX (Centro)',
-        'nombre' => 'Secretaría de las Mujeres de la CDMX (SEMUJERES)',
-        'servicio' => 'Atención integral a mujeres',
-        'direccion' => 'Av. Morelos 20, Col. Centro, Cuauhtémoc, 06010 Ciudad de México, CDMX',
-        'horario' => 'Lunes a viernes de 9:00 a 18:00 hrs',
-        'coords' => '19.4316, -99.1469',
-    ],
-    [
-        'boton' => 'Centro de Atención Obrera (Cuauhtémoc)',
-        'nombre' => 'Línea Mujeres / Centro de Atención CDMX',
-        'servicio' => 'Orientación jurídica y psicológica',
-        'direccion' => 'Calle Lucas Alamán 122, Col. Obrera, Cuauhtémoc, 06800 Ciudad de México, CDMX',
-        'horario' => 'Atención las 24 horas',
-        'coords' => '19.4198, -99.1419',
-    ],
-    [
-        'boton' => 'FGJ CDMX — Atención a Víctimas (Doctores)',
-        'nombre' => 'Fiscalía General de Justicia de la CDMX — Atención a Víctimas',
-        'servicio' => 'Denuncia y protección',
-        'direccion' => 'Calle Gral. Gabriel Hernández 56, Col. Doctores, Cuauhtémoc, 06720 Ciudad de México, CDMX',
-        'horario' => 'Atención las 24 horas',
-        'coords' => '19.4239, -99.1487',
-    ],
-    [
-        'boton' => 'Hospital General de México (Doctores)',
-        'nombre' => 'Hospital General de México Dr. Eduardo Liceaga',
-        'servicio' => 'Atención médica y urgencias',
-        'direccion' => 'Dr. Balmis 148, Col. Doctores, Cuauhtémoc, 06720 Ciudad de México, CDMX',
-        'horario' => 'Urgencias las 24 horas',
-        'coords' => '19.4133, -99.1526',
-    ],
-    [
-        'boton' => 'Centro de Apoyo San Lucas (Iztapalapa)',
-        'nombre' => 'Centro de Apoyo en Iztapalapa (Red de Apoyo CDMX)',
-        'servicio' => 'Apoyo comunitario y orientación',
-        'direccion' => 'Aldama 63, Barrio San Lucas, Iztapalapa, 09000 Ciudad de México, CDMX',
-        'horario' => 'Lunes a domingo de 9:00 a 17:00 hrs',
-        'coords' => '19.3587, -99.0926',
-    ],
-];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -63,6 +21,87 @@ $centrosCdmx = [
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="CSS/app.css">
+
+  <style>
+/* TARJETAS DE TIPOS DE VIOLENCIA */
+.centros-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* DISEÑO IGUAL AL DE REPORTE */
+.centros-lista .boton-violencia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+
+    width: 100%;
+    min-height: 125px;
+    padding: 14px 10px;
+
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--soft);
+
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+/* ICONOS */
+.centros-lista .icono-violencia {
+    font-size: 1.55rem;
+    line-height: 1.1;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+.centros-lista .boton-violencia:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* EFECTO AL PRESIONAR */
+.centros-lista .boton-violencia:active {
+    transform: scale(0.97);
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 680px) {
+    .centros-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.encabezado-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo-inicio {
+    width: 65px !important;
+    height: 65px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.encabezado-inicio h1 {
+    margin: 0;
+}
+
+</style>
 </head>
 <body>
   <!-- Encabezado sin menú de navegación, tal como solicitaste -->
@@ -86,11 +125,14 @@ $centrosCdmx = [
       <table width="100%">
         <tr>
           <td>
-            <h1>Bienvenido a<br>Centinela Digital</h1>
+            <div class="titulo-con-logo">
+            <img src="img/digital.jpeg" class="logo-inicio" alt="Logo Centinela Digital">
+            <h1>Bienvenida a Centinela Digital</h1>
+            </div>
             <h3>Tu voz también cuenta</h3>
             <p>Somos una plataforma segura y confidencial para que puedas reportar cualquier tipo de violencia. Aquí encontrarás información, apoyo y los recursos necesarios para recibir ayuda.</p>
             <p>
-              <a href="reporte.php" class="boton">Reportar →</a>
+              <a href="reporte.php" class="boton">Reportar</a>
             </p>
           </td>
           <td align="center">
@@ -109,22 +151,43 @@ $centrosCdmx = [
       </table>
 
       <aside class="aviso">
-        <h3>⚠ Tu seguridad es lo más importante</h3>
+        <h3>Tu seguridad es lo más importante</h3>
         <p>Si estás en peligro inmediato, llama a los números de emergencia de la sección de Recursos o utiliza el botón <strong>Reportar</strong>.</p>
       </aside>
 
-      <div class="tarjeta-recurso" id="tipos-violencia">
-        <h2>Tipos de violencia</h2>
-        <p>Presiona un tipo de violencia para conocer qué significa y cómo identificarlo.</p>
-        <div class="centros-lista">
-          <button type="button" class="btn-centro boton-violencia" data-tipo="fisica">Violencia física</button>
-          <button type="button" class="btn-centro boton-violencia" data-tipo="psicologica">Violencia psicológica</button>
-          <button type="button" class="btn-centro boton-violencia" data-tipo="sexual">Violencia sexual</button>
-          <button type="button" class="btn-centro boton-violencia" data-tipo="economica">Violencia económica</button>
-          <button type="button" class="btn-centro boton-violencia" data-tipo="digital">Violencia digital</button>
-          <button type="button" class="btn-centro boton-violencia" data-tipo="familiar">Violencia familiar</button>
-        </div>
-      </div>
+ <div class="centros-lista">
+
+  <button type="button" class="btn-centro boton-violencia" data-tipo="fisica">
+    <span class="icono-violencia">🥊</span>
+    Violencia física
+  </button>
+
+  <button type="button" class="btn-centro boton-violencia" data-tipo="psicologica">
+    <span class="icono-violencia">🧠</span>
+    Violencia psicológica
+  </button>
+
+  <button type="button" class="btn-centro boton-violencia" data-tipo="sexual">
+    <span class="icono-violencia">⚠️</span>
+    Violencia sexual
+  </button>
+
+  <button type="button" class="btn-centro boton-violencia" data-tipo="economica">
+    <span class="icono-violencia">💰</span>
+    Violencia económica
+  </button>
+
+  <button type="button" class="btn-centro boton-violencia" data-tipo="digital">
+    <span class="icono-violencia">📵</span>
+    Violencia digital
+  </button>
+
+  <button type="button" class="btn-centro boton-violencia" data-tipo="familiar">
+    <span class="icono-violencia">🏡</span>
+    Violencia familiar
+  </button>
+
+</div>
     </section>
 
   </main>
@@ -138,7 +201,7 @@ $centrosCdmx = [
     <div class="card" style="width:min(560px,100%);max-height:85vh;overflow:auto;position:relative;margin:0;">
       <button type="button" id="cerrar-modal" aria-label="Cerrar" style="float:right;padding:6px 12px;">✕</button>
       <h2 id="modal-titulo"></h2><p id="modal-que-es"></p><h3>¿Cómo identificarla?</h3><p id="modal-identificar"></p><h3>Ejemplos</h3><p id="modal-ejemplos"></p>
-      <button type="button" id="cerrar-modal-abajo">Cerrar</button>
+      
     </div>
   </div>
   <script>

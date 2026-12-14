@@ -29,7 +29,7 @@ $vista = $_GET['vista'] ?? 'bienvenida';
 <body>
 
 <header>
-    <h1>🛡️ CENTINELA DIGITAL</h1>
+    <h1>CENTINELA DIGITAL</h1>
     <p>Tu voz también cuenta</p>
 </header>
 
@@ -109,10 +109,9 @@ $vista = $_GET['vista'] ?? 'bienvenida';
 </form>
 
 <?php if ($vista !== 'admin'): ?>
-<p><a href="recuperar_contrasena.php">¿Olvidaste tu contraseña?</a></p>
+<p><a href="recuperar_contraseña.php">¿Olvidaste tu contraseña?</a></p>
 <p>¿No tienes cuenta? <a href="index.php?vista=registro">Registrarse</a></p>
 <?php else: ?>
-<p><a href="recuperar_contrasena.php">¿Olvidaste tu contraseña?</a></p>
 <p><a href="index.php">Volver al inicio</a></p>
 <?php endif; ?>
 
@@ -123,12 +122,14 @@ $vista = $_GET['vista'] ?? 'bienvenida';
 
 <section class="card">
 
-<h2>Bienvenido a Centinela Digital</h2>
-
 <p>
 Una plataforma segura y confidencial para reportar
 cualquier tipo de violencia y encontrar ayuda.
 </p>
+
+<div class="logo-acceso">
+    <img src="img/LOGOO (2).jpeg" alt="Centinela Digital">
+</div>
 
 <a href="index.php?vista=login" class="boton">
 Iniciar sesión

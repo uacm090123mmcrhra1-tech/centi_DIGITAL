@@ -68,7 +68,7 @@ $tipoGet = trim((string)($_GET['tipo'] ?? ''));
 
         <div class="section-block">
           <div class="section-header">
-            <h2>1. Datos de la Persona (o Informante)</h2>
+            <h2>1. Datos de la Persona</h2>
           </div>
 
           <div class="grid-2">
@@ -84,7 +84,7 @@ $tipoGet = trim((string)($_GET['tipo'] ?? ''));
 
           <div class="grid-2">
             <div class="field identity">
-              <label for="contacto">Teléfono de Contacto <span class="opt">(Opcional)</span></label>
+              <label for="contacto">Teléfono de Contacto</label>
               <input type="tel" id="contacto" name="contacto" autocomplete="tel" placeholder="Ej. 5512345678" value="<?= h($telefonoPrecarga) ?>">
               <label class="inline-check">
                 <input type="checkbox" id="fs-sms" name="sms" value="1">
@@ -94,7 +94,6 @@ $tipoGet = trim((string)($_GET['tipo'] ?? ''));
             <div class="field identity">
               <label for="correo">Correo Electrónico <span class="opt">(Opcional)</span></label>
               <input type="email" id="correo" name="correo" autocomplete="email" placeholder="ejemplo@correo.com" value="<?= h($correoPrecarga) ?>">
-              <span class="hint">Se usará únicamente para seguimiento si lo solicitas.</span>
             </div>
           </div>
         </div>
@@ -111,7 +110,7 @@ $tipoGet = trim((string)($_GET['tipo'] ?? ''));
             <div class="violence-grid" id="grid-tipos-violencia">
               <label class="violence-card" data-tipo="Violencia física">
                 <input type="checkbox" name="tipo[]" value="Violencia física">
-                <span class="v-logo">♀</span>
+                <span class="v-logo">🥊</span>
                 <span class="v-name">Violencia física</span>
               </label>
 
@@ -123,19 +122,19 @@ $tipoGet = trim((string)($_GET['tipo'] ?? ''));
 
               <label class="violence-card" data-tipo="Violencia sexual">
                 <input type="checkbox" name="tipo[]" value="Violencia sexual">
-                <span class="v-logo">⚥</span>
+                <span class="v-logo">⚠️</span>
                 <span class="v-name">Violencia sexual</span>
               </label>
 
               <label class="violence-card" data-tipo="Violencia económica">
                 <input type="checkbox" name="tipo[]" value="Violencia económica">
-                <span class="v-logo">🗄</span>
+                <span class="v-logo">💰</span>
                 <span class="v-name">Violencia económica</span>
               </label>
 
               <label class="violence-card" data-tipo="Violencia digital">
                 <input type="checkbox" name="tipo[]" value="Violencia digital">
-                <span class="v-logo">📱</span>
+                <span class="v-logo">📵</span>
                 <span class="v-name">Violencia digital</span>
               </label>
 
@@ -224,6 +223,11 @@ $tipoGet = trim((string)($_GET['tipo'] ?? ''));
           <button type="button" class="btn-secondary" id="btn-borrador">Guardar borrador</button>
           <button type="reset" class="btn-secondary" id="btn-limpiar">Limpiar</button>
           <button type="submit" class="btn-primary" id="btn-enviar">Enviar reporte</button>
+        </div>
+        <div class="contenedor-regresar">
+        <a href="inicio.php" class="btn-regresar">
+        Regresar
+        </a>
         </div>
       </section>
 

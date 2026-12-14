@@ -110,7 +110,7 @@
 
     h1 {
       margin: 0 0 8px;
-      font-size: 1.75rem;
+      font-size: 36px;
       line-height: 1.25;
       color: var(--ink);
     }
@@ -524,4 +524,161 @@
 
 .detalle-centro p {
   margin: 6px 0;
+}
+
+.contenedor-regresar {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+    padding-bottom: 20px;
+}
+
+.btn-regresar {
+    display: inline-block;
+    padding: 12px 35px;
+    background: #ffffff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-regresar:hover {
+    background: var(--primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+  /* TARJETAS DE VIOLENCIA EN INICIO */
+#tipos-violencia .centros-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+    padding: 0;
+}
+
+/* MISMO DISEÑO QUE REPORTE */
+#tipos-violencia .boton-violencia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+
+    width: 100%;
+    min-height: 125px;
+    padding: 14px 10px;
+
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--soft);
+
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+/* ICONOS */
+#tipos-violencia .icono-violencia {
+    font-size: 1.55rem;
+    line-height: 1.1;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+#tipos-violencia .boton-violencia:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* CELULARES */
+@media (max-width: 680px) {
+    #tipos-violencia .centros-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* LOGO DEL MENU DE ACCESO */
+.logo-acceso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.logo-acceso img {
+    width: 300px;
+    height: auto;
+    object-fit: contain;
+}
+
+  /* CENTRAR CONTENIDO DEL MENU DE ACCESO */
+.card {
+    text-align: center;
+}
+
+/* CENTRAR TEXTO */
+.card p {
+    text-align: center;
+    margin: 15px auto 20px;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+/* CENTRAR BOTONES */
+.card .boton {
+    display: block;
+    width: 80%;
+    max-width: 300px;
+    margin: 12px auto;
+    text-align: center;
+}
+
+/* CENTRAR LOGO */
+.logo-acceso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.logo-acceso img {
+    width: 300px;
+    height: auto;
+    object-fit: contain;
+}
+  
+  /* Agrandar formulario de registro */
+.formulario {
+    gap: 20px;
+}
+
+.formulario label {
+    font-size: 18px;
+}
+
+.formulario input {
+    font-size: 18px;
+    padding: 15px;
+    min-height: 48px;
+}
+
+.formulario button {
+    font-size: 19px;
+    padding: 15px 30px;
+    min-height: 50px;
+}
+
+.card h2 {
+    font-size: 28px;
 }

@@ -1,4 +1,4 @@
--- Base de datos Centinela Digital: reportes con ubicación GPS/dirección y sin tabla de evidencias.
+
 CREATE DATABASE IF NOT EXISTS centi_digital CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE centi_digital;
 
@@ -25,7 +25,6 @@ CREATE TABLE IF NOT EXISTS usuario (
     ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- TABLA PARA RECUPERAR CONTRASEÑAS
 
 CREATE TABLE IF NOT EXISTS recuperacion_contrasena (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -44,6 +43,7 @@ CREATE TABLE IF NOT EXISTS reporte (
   id_persona INT UNSIGNED NULL,
   tipo_reporte VARCHAR(255) NOT NULL,
   descripcion_contacto TEXT NOT NULL,
+  descripcion TEXT NOT NULL,
   correo_datos VARCHAR(150) NULL,
   fecha_hora_recepcion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id_reporte),
